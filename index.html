@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f1216">
 <title>Efrim Alan · AI &amp; Automation</title>
-<meta name="description" content="Efrim Alan builds AI and automations that remove the manual work: vendor analysis with local LLMs, a job-matching agent, a document-processing pipeline, Power Automate flows, four playable or demoable projects and a daily portfolio copilot.">
+<meta name="description" content="Efrim Alan is a business and IT implementation specialist from the Netherlands. He builds local AI tools and automations that solve real problems: vendor analysis with a local LLM, a daily job-matching agent, Power Automate flows and playable games. The terminal on this page is interactive.">
 <link rel="canonical" href="https://ea-pro.github.io/portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Efrim Alan">
 <meta property="og:title" content="Efrim Alan · AI &amp; Automation">
-<meta property="og:description" content="Efrim Alan turns messy business problems into working local AI tools and automations. A terminal you can type in, and projects you can play.">
+<meta property="og:description" content="A portfolio where the terminal is real and two projects are playable right on the page. Local AI tools, automations and games by Efrim Alan.">
 <meta property="og:url" content="https://ea-pro.github.io/portfolio/">
 <meta property="og:image" content="https://ea-pro.github.io/portfolio/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Efrim Alan · AI &amp; Automation">
-<meta name="twitter:description" content="Efrim Alan turns messy business problems into working local AI tools and automations. A terminal you can type in, and projects you can play.">
+<meta name="twitter:description" content="A portfolio where the terminal is real and two projects are playable right on the page. Local AI tools, automations and games by Efrim Alan.">
 <meta name="twitter:image" content="https://ea-pro.github.io/portfolio/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230f1216'/%3E%3Ctext x='50' y='68' font-size='52' font-family='monospace' font-weight='bold' fill='%23e09c3a' text-anchor='middle'%3EEA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -212,6 +212,7 @@
   .pdemo-pad { padding: 4px 16px 18px 72px; border-top: 1px solid var(--line); }
   .pdemo-pad > * { padding-top: 14px; }
   .pdemo-note { color: var(--dim); font-size: 12.5px; font-family: var(--mono); }
+  .pnote { color: var(--muted); font-size: 13.5px; line-height: 1.7; max-width: 760px; }
   .pdemo-tagrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .tag { font-family: var(--mono); font-size: 10.5px; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; }
   .outcome { display: block; margin-top: 12px; color: var(--green); font-size: 13px; }
@@ -394,7 +395,7 @@
   <div class="hero" id="hero">
     <div class="kicker fade" style="--d:0.05s">portfolio · AI &amp; automation</div>
     <h1 class="fade" style="--d:0.12s">Type in my terminal.<br>Then <em>play</em> the projects.</h1>
-    <p class="lede fade" style="--d:0.2s">I'm <strong>Efrim Alan</strong>, a business &amp; IT implementation specialist from the Netherlands. I build AI tools and automations that do real work, on local hardware, so the data stays yours.</p>
+    <p class="lede fade" style="--d:0.2s">I'm <strong>Efrim Alan</strong>, a business &amp; IT implementation specialist from the Netherlands. Companies hire me to make their systems behave. This page is where I make my own: local AI tools, automations and games. The models run on my own hardware, so your data never leaves the room.</p>
     <p class="meta-line fade" style="--d:0.26s">Deventer / Hengelo, NL · open to work &amp; local-AI projects</p>
 
     <div class="term fade" style="--d:0.34s" id="termbox" role="group" aria-label="Interactive terminal. A short line types out, then you can type your own commands. Try help.">
@@ -423,7 +424,7 @@
   <section id="projects">
     <div class="sec-head reveal"><span class="sec-num">01</span><h2>Things I've built</h2></div>
     <div class="sec-rule reveal"></div>
-    <p class="sec-sub reveal">Eleven systems, each started as a real problem. Click any row to see it run. Two of them are fully playable, right here.</p>
+    <p class="sec-sub reveal">Everything below started as a problem I had to live with. Click a row to see what I built about it. Two of them you can play, right on this page.</p>
 
     <div id="projectlist">
 
@@ -435,6 +436,7 @@
           <span class="prow-meta"><span class="chip chip-ai">AI · local LLM</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
+          <p class="pnote">At work, a company file held dozens of vendor costs and partner relations in a format nobody could act on. So I built a Python script that reads the messy export, enriches each row with web scraping, and hands it to a Mistral LLM running locally on Ollama. The model describes every row in plain language and classifies it by cost category. Contract periods get normalized, recurring spend gets flagged, and what comes out is one analysis document the team could send as-is. No cloud, no API bill.</p>
           <div class="io">
             <div class="io-in">
               <div class="io-label"><b>input</b><span>messy export.xlsx</span></div>
@@ -459,10 +461,11 @@
       <div class="prow reveal" id="p-radar">
         <button class="prow-btn" aria-expanded="false">
           <span class="prow-idx">/02</span>
-          <span><span class="prow-name">Job Radar</span><span class="prow-one">An agent that hunts, verifies and ranks job postings for me every morning.</span></span>
+          <span><span class="prow-name">Job Radar</span><span class="prow-one">It hunts Dutch job boards, checks each posting is alive and ranks what it finds.</span></span>
           <span class="prow-meta"><span class="chip chip-ai">AI agent · local</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
+          <p class="pnote">Job hunting has a tax: re-reading the same dead listings every morning. So I built the thing that does it for me. It scans Dutch job boards, filters out the dead mirrors (boards show plenty of listings that no longer exist) and checks each remaining posting is still live. A local LLM scores every candidate against my profile and my commute. The top ten land in Discord with links and salary notes. My profile and my scores never leave the machine.</p>
           <div class="io">
             <div class="io-in">
               <div class="io-label"><b>input</b><span>daily scan</span></div>
@@ -487,11 +490,11 @@
       <div class="prow reveal" id="p-bluff">
         <button class="prow-btn" aria-expanded="false">
           <span class="prow-idx">/03</span>
-          <span><span class="prow-name">Bluff It</span><span class="prow-one">A bluffing card game for the browser. Play it below.</span></span>
+          <span><span class="prow-name">Bluff It</span><span class="prow-one">A bluffing card game with a Mole hunt. Play it below.</span></span>
           <span class="prow-meta"><span class="chip chip-game">game · playable</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
-          <p class="pdemo-note">Designed, built and shipped end-to-end with agentic coding: I wrote the rules and drove the process, my AI pair-programmer wrote the code, I tested every build. Live now.</p>
+          <p class="pnote">A card game about lying convincingly, played on one phone. Classic bluffing mode, plus a Mole hunt where the phone goes around the table and everyone takes a turn at accusing. You can scan your own face to become an in-game avatar. Built end-to-end with agentic coding: I wrote the rules and drove the process, the AI pair-programmer wrote the code, I tested every build. Ad-free on purpose. It is live, and it is playable below.</p>
           <div class="game-shell">
             <iframe data-src="https://ea-pro.github.io/bluff-it/" title="Bluff It, a playable bluffing card game" loading="lazy" allow="fullscreen"></iframe>
           </div>
@@ -499,6 +502,7 @@
             <span>code: <b style="color:var(--accent)">efrim</b> · Expo / React Native · TypeScript</span>
             <a href="https://ea-pro.github.io/bluff-it/" target="_blank" rel="noopener">open full screen ↗</a>
           </div>
+          <div class="pdemo-tagrow"><span class="tag">Expo</span><span class="tag">React Native</span><span class="tag">TypeScript</span><span class="tag">face-api.js</span></div>
         </div></div></div>
       </div>
 
@@ -506,11 +510,11 @@
       <div class="prow reveal" id="p-frutiger">
         <button class="prow-btn" aria-expanded="false">
           <span class="prow-idx">/04</span>
-          <span><span class="prow-name">Frutiger Rider</span><span class="prow-one">A 3D browser game with a life of its own.</span></span>
+          <span><span class="prow-name">Frutiger Rider</span><span class="prow-one">A 3D portrait game that started as an Instagram reel.</span></span>
           <span class="prow-meta"><span class="chip chip-game">game · creative</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
-          <p class="pdemo-note">A portrait game in three.js, built as a personal playground: a web app, a PWA, an idle shop, and a steady stream of small experiments. My testbed for how far agentic coding can push past pure utility.</p>
+          <p class="pnote">Started as a 3D portrait for an Instagram reel, then kept growing: now it is a PWA with an idle shop, a music track and a steady stream of small experiments I did not plan. It is my playground for how far agentic coding goes past pure utility. It lives on this machine for now; say the word and I will put it on a public site.</p>
           <div class="scene">
             <div class="cube" aria-hidden="true">
               <div class="face f1">FRUTIGER</div>
@@ -529,11 +533,11 @@
       <div class="prow reveal" id="p-runden">
         <button class="prow-btn" aria-expanded="false">
           <span class="prow-idx">/05</span>
-          <span><span class="prow-name">Rundenzauber</span><span class="prow-one">A drinking-game card deck for Wizard, written and laid out with two LLMs.</span></span>
+          <span><span class="prow-name">Rundenzauber</span><span class="prow-one">30 drinking-game cards for Wizard, proofed against the official rulebook.</span></span>
           <span class="prow-meta"><span class="chip chip-game">AI · game design</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
-          <p class="pdemo-note">Built for a friend: 30 new rule and penalty cards in German, proofread against the official Wizard rulebook, laid out as a print-ready 59×91 mm deck. Click the card to flip it.</p>
+          <p class="pnote">Built for a friend who plays Wizard a lot: 30 new rule and penalty cards in German, split into predictions, tricks, pranks and scoring. Two LLMs wrote the rules and the art; I proofed every card against the official Wizard rulebook, because a rule that is not legal is just a rumor. The art went through cutout, two-step upscale and sharpen until it held up at 59×91 mm. The deck is print-ready, and the card here is real: flip it.</p>
           <div class="flip" id="flipcard" role="button" tabindex="0" aria-label="flip the Rundenzauber card">
             <div class="flip-inner">
               <div class="flip-face flip-front">RUNDENZAUBER<small>30 KARTEN<br>DEUTSCH<br>DRUCKBEREIT</small></div>
@@ -558,6 +562,7 @@
           <span class="prow-meta"><span class="chip chip-auto">automation</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
+          <p class="pnote">Requests at work come in as emails, and emails get lost. This flow watches the shared inbox, works out who is asking for what, and files a Jira ticket with the right fields filled: type, status, reporter, due date. Three seconds later it is on the board where the team actually works. Nobody types anything, nobody chases anyone.</p>
           <div class="io">
             <div class="io-in">
               <div class="io-label"><b>input</b><span>an incoming email</span></div>
@@ -579,10 +584,11 @@
       <div class="prow reveal" id="p-standup">
         <button class="prow-btn" aria-expanded="false">
           <span class="prow-idx">/07</span>
-          <span><span class="prow-name">Standup page, on schedule</span><span class="prow-one">The weekly standup doc writes itself into existence.</span></span>
+          <span><span class="prow-name">Standup page, on schedule</span><span class="prow-one">Every Friday, the standup page exists before anyone needs it.</span></span>
           <span class="prow-meta"><span class="chip chip-auto">automation</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
+          <p class="pnote">Small ritual, hidden cost: someone always has to make the page. So a Power Automate flow creates a fresh Confluence page a few hours before our weekly standup, with a section for every team. By the time people open it, it already exists. Zero admin, no blank-document dread.</p>
           <div class="io">
             <div class="io-in">
               <div class="io-label"><b>input</b><span>a schedule</span></div>
@@ -613,6 +619,7 @@
           <span class="prow-meta"><span class="chip chip-auto">automation</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
+          <p class="pnote">Most tickets on our board were sent in by end users, so at month's end a Jira automation emails each of them: what we solved, what is still in progress, and the status of their specific tickets. Nobody sees the whole board, nobody chases, and it doubles as a structured feedback loop for the team. Silence kills trust; this ends the silence.</p>
           <div class="io">
             <div class="io-in">
               <div class="io-label"><b>input</b><span>the Jira board, month end</span></div>
@@ -639,7 +646,7 @@
           <span class="prow-meta"><span class="chip chip-game">game · playable</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
-          <p class="pdemo-note">Waves of enemies march down a plinko board; you flip, shoot and upgrade your way through 10 waves with 11 upgrade paths and a save system. Built with agentic coding and an automated test harness that plays the game itself to verify every change.</p>
+          <p class="pnote">Waves of enemies march down a plinko board while you flip, shoot and upgrade your way through 10 waves and 11 upgrade paths, with a save system that remembers your best run. Godot 4, GDScript, web export. I built it with agentic coding and an automated test harness that plays the game itself: it autoplays full runs and checks the victory, the kill count and the save file before a change ships.</p>
           <div class="game-shell portrait">
             <iframe data-src="flipper/" title="Flipper, a playable plinko pinball defense game (Godot web build)" loading="lazy"></iframe>
           </div>
@@ -658,7 +665,7 @@
           <span class="prow-meta"><span class="chip chip-ai">AI · business</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
-          <p class="pdemo-note">My business, built on the local-first model: invoices, orders and contracts get extracted into clean data, repeated steps run on their own, and a document assistant answers questions from your own files with the source attached. Working copies are deleted after handoff.</p>
+          <p class="pnote">This is my business, built on the local-first model: AI models I run myself, on my own hardware. Invoices, orders and contracts get extracted into clean data, the repeated steps run on their own, and a document assistant answers questions from your own files with the source attached to every answer. An answer without a source is just a guess. Working copies are deleted after handoff.</p>
           <div class="io">
             <div class="io-in">
               <div class="io-label"><b>input</b><span>your documents</span></div>
@@ -684,6 +691,7 @@
           <span class="prow-meta"><span class="chip chip-auto">personal automation</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
+          <p class="pnote">A personal agent for my Interactive Brokers account: every morning it pulls the Flex export (holdings, P/L and cash), checks what is on the macro calendar, and writes a short brief in plain language. Where the account stands, per holding, and what is coming up: ECB, CPI, earnings. The agent reports, I decide, and it stays quiet when the data is stale. The same pattern I sell to clients, running on my own money first.</p>
           <div class="io">
             <div class="io-in">
               <div class="io-label"><b>input</b><span>daily, 07:00</span></div>
@@ -716,7 +724,7 @@
         <span class="wrow-dates">2025 – now</span>
         <div>
           <div class="wrow-role">System Implementation Manager <span>· Plukon Food Group</span></div>
-          <p class="wrow-desc">End-to-end system implementations across finance, procurement, logistics and operations. Microsoft 365 champion: adoption, workflow optimization, training, SOPs. The Jira and Confluence flows on this page run in this role.</p>
+          <p class="wrow-desc">End-to-end system implementations across finance, procurement, logistics and operations. Microsoft 365 champion: adoption, workflow optimization, training, SOPs. The Jira and Confluence flows above run in this role.</p>
         </div>
       </div>
       <div class="wrow">
@@ -842,12 +850,12 @@
   const go = (id) => document.getElementById(id).scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   const PROJECTS = [
     ['01', 'vendor analyzer', 'messy Excel in, sendable analysis out'],
-    ['02', 'job radar', 'daily job hunt, ranked by a local LLM'],
-    ['03', 'bluff it', 'card game · playable on this page'],
+    ['02', 'job radar', 'hunts, verifies and ranks jobs every morning'],
+    ['03', 'bluff it', 'party bluffing game · playable on this page'],
     ['04', 'frutiger rider', '3D portrait game, PWA'],
-    ['05', 'rundenzauber', 'Wizard card deck, German, print-ready'],
-    ['06', 'email → jira', 'requests become tickets, automatically'],
-    ['07', 'standup pages', 'the weekly doc writes itself'],
+    ['05', 'rundenzauber', 'Wizard card deck, 30 cards, print-ready'],
+    ['06', 'email → jira', 'inbox requests become tickets, automatically'],
+    ['07', 'standup pages', 'exists before anyone needs it, every friday'],
     ['08', 'progress digest', 'end users hear back monthly'],
     ['09', 'flipper', 'plinko pinball defense · playable on this page'],
     ['10', 'autonomation', 'local document processing + RAG assistant'],
@@ -873,7 +881,7 @@
       return lines;
     },
     games: () => [
-      ['out', '  bluff-it       a bluffing card game (live, playable below)'],
+      ['out', '  bluff-it       party bluffing game with a Mole hunt (live, playable below)'],
       ['out', '  flipper        plinko pinball defense (playable below)'],
       ['out', '  frutiger       a 3D portrait game (PWA)'],
       ['out', '  rundenzauber   a Wizard card deck, 30 cards, German'],
@@ -937,12 +945,12 @@
   (function intro() {
     if (reduced) {
       termbody.appendChild(renderLine('p', '$ whoami'));
-      termbody.appendChild(renderLine('out', 'efrim alan · I build AI tools and automations that do real work'));
+      termbody.appendChild(renderLine('out', 'efrim alan · I turn annoying problems into software that runs itself'));
       return;
     }
     const lines = [
       ['p', '$ whoami'],
-      ['out', 'efrim alan · I build AI tools and automations that do real work'],
+      ['out', 'efrim alan · I turn annoying problems into software that runs itself'],
       ['mut', '→ scroll down and play with the stuff, or type "help" here'],
     ];
     let li = 0;
