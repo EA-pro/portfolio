@@ -390,6 +390,26 @@
 .note summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
 @media (max-width: 560px) { .note summary { padding: 15px 18px; } .note-body { padding: 0 18px 16px; } }
 
+/* ---------- method (how i work) ---------- */
+.method { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 8px; }
+.mstep { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 0 20px 0 0; }
+.mnode { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; color: var(--dim); background: var(--bg); position: relative; z-index: 2; transition: border-color 0.16s ease, color 0.16s ease; }
+.mstep:not(:last-child)::after { content: ''; position: absolute; top: 20px; left: 40px; right: 0; height: 1px; background: var(--line); z-index: 1; }
+.mstep:hover .mnode { border-color: var(--accent); color: var(--accent); }
+.mlabel { font-size: 15px; font-weight: 600; color: var(--text); margin-top: 16px; transition: color 0.16s ease; }
+.mstep:hover .mlabel { color: var(--accent); }
+.mdesc { font-size: 13px; line-height: 1.55; color: var(--muted); margin-top: 6px; }
+.method-tail { font-size: 13px; color: var(--muted); margin-top: 32px; padding-left: 14px; border-left: 2px solid var(--accent); max-width: 60ch; }
+@media (max-width: 760px) {
+  .method { grid-template-columns: 1fr; }
+  .mstep { flex-direction: row; align-items: flex-start; gap: 16px; padding: 0 0 26px; }
+  .mstep:not(:last-child)::after { top: 40px; bottom: 0; left: 20px; right: auto; width: 1px; height: auto; }
+  .mnode { flex: none; }
+  .mtext { flex: 1; }
+  .mlabel { margin-top: 9px; }
+  .mstep:last-child { padding-bottom: 0; }
+}
+
 /* ---------- contact ---------- */
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .contact-box { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; align-items: start; }
@@ -457,9 +477,11 @@
     .wrow-dates { padding-top: 0; }
     .game-shell iframe { height: 420px; }
     .game-shell.portrait iframe { height: 480px; }
-    .nav-links { gap: 14px; }
-    .nav-links a { font-size: 13px; }
-    .nav { padding: 0 20px; gap: 12px; }
+    .nav { padding: 0 16px; gap: 10px; }
+    .logo { flex: 0 0 auto; }
+    .nav-links { gap: 12px; flex: 1 1 0; min-width: 0; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { font-size: 13px; white-space: nowrap; }
     .clink { padding: 10px 0; }
     .copybtn { padding: 6px 10px; }
   }
@@ -497,6 +519,7 @@
     <div class="nav-links">
       <a href="#projects">Projects</a>
       <a href="#work">Work</a>
+      <a href="#method">How I work</a>
       <a href="#education">Education</a>
       <a href="#notes">Notes</a>
       <a href="#contact">Contact</a>
@@ -908,22 +931,42 @@
             <p>If a step runs twice by hand it gets a script. The Jira, Confluence and standup flows above came out of that rule.</p>
           </div>
         </div>
-        <div class="lifecycle">
-          <span class="lc-k">every implementation, same order</span>
-          <div class="lc-steps">
-            <span>1 · discover</span>
-            <span>2 · map the process</span>
-            <span>3 · build + test</span>
-            <span>4 · train the team</span>
-            <span>5 · hand over with SOPs</span>
-          </div>
-        </div>
       </div>
+  </section>
+
+  <!-- METHOD: how I work -->
+  <section id="method">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2>How I work</h2></div>
+    <div class="sec-rule reveal"></div>
+    <p class="sec-sub reveal">Every project, from a Jira ticket to a new finance system, runs the same five steps. This is the part of the job that isn't a tool.</p>
+    <div class="method reveal">
+      <div class="mstep">
+        <span class="mnode">1</span>
+        <div class="mtext"><div class="mlabel">Discover</div><p class="mdesc">I sit with the people who run the process and watch where it slows. The manual is never the process.</p></div>
+      </div>
+      <div class="mstep">
+        <span class="mnode">2</span>
+        <div class="mtext"><div class="mlabel">Map</div><p class="mdesc">Where it breaks, where the handoffs go dark. It gets written down before anything is built.</p></div>
+      </div>
+      <div class="mstep">
+        <span class="mnode">3</span>
+        <div class="mtext"><div class="mlabel">Build</div><p class="mdesc">A working version the team can poke. Small enough to fail fast, boring enough to survive.</p></div>
+      </div>
+      <div class="mstep">
+        <span class="mnode">4</span>
+        <div class="mtext"><div class="mlabel">Train</div><p class="mdesc">A workshop the team can run without me in the room. If they still need me, it isn't done.</p></div>
+      </div>
+      <div class="mstep">
+        <span class="mnode">5</span>
+        <div class="mtext"><div class="mlabel">Hand over</div><p class="mdesc">A standard operating procedure, and I step back. The system should outlive the project.</p></div>
+      </div>
+    </div>
+    <p class="method-tail reveal">The tools change. The order doesn't.</p>
   </section>
 
   <!-- EDUCATION -->
   <section id="education">
-    <div class="sec-head reveal"><span class="sec-num">03</span><h2>Education</h2></div>
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Education</h2></div>
     <div class="sec-rule reveal"></div>
     <p class="sec-sub reveal">Where the skills come from, and what runs on them.</p>
     <div class="edu-grid">
@@ -993,7 +1036,7 @@
 
   <!-- NOTES -->
   <section id="notes">
-    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Notes</h2></div>
+    <div class="sec-head reveal"><span class="sec-num">05</span><h2>Notes</h2></div>
     <div class="sec-rule reveal"></div>
     <p class="sec-sub reveal">Three positions I hold, written out. Open one, read it, disagree if you like.</p>
     <div class="notes">
@@ -1038,7 +1081,7 @@
 
   <!-- CONTACT -->
   <section id="contact">
-    <div class="sec-head reveal"><span class="sec-num">05</span><h2>Get in touch</h2></div>
+    <div class="sec-head reveal"><span class="sec-num">06</span><h2>Get in touch</h2></div>
     <div class="sec-rule reveal"></div>
     <div class="contact-box">
       <div class="contact-card reveal">
@@ -1140,6 +1183,7 @@
       ['out', '  games      the four games (two are playable on this page)'],
       ['out', '  about      who i am'],
       ['out', '  work       where i have worked'],
+      ['out', '  method     the five steps behind every build'],
       ['out', '  education  degrees'],
       ['out', '  notes      three positions, written out'],
       ['out', '  contact    how to reach me'],
@@ -1171,6 +1215,17 @@
         ['out', '  2024         customer migration · licent group assurances'],
         ['out', '  2021 – 2024  ai quality evaluator · welocalize'],
         ['ok', '→ jumping to the full list'],
+      ];
+    },
+    method: () => {
+      go('method');
+      return [
+        ['out', '  1  discover   watch the real process, not the manual'],
+        ['out', '  2  map        where it breaks, written down first'],
+        ['out', '  3  build      small enough to fail fast'],
+        ['out', '  4  train      a workshop the team runs without me'],
+        ['out', '  5  hand over  an SOP, then i step back'],
+        ['ok', '→ jumping to how i work'],
       ];
     },
     education: () => {
