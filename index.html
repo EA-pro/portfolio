@@ -59,7 +59,6 @@
   }
   :root {
     --bg: #0f1216;
-    --bg-soft: #151a21;
     --card: #171d26;
     --line: #2a3340;
     --text: #e8ecf1;
@@ -91,7 +90,7 @@
   ::-webkit-scrollbar-thumb { background: #2a3340; border-radius: 5px; border: 2px solid var(--bg); }
   ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  a:focus-visible, button:focus-visible, input:focus-visible {
+  a:focus-visible, button:focus-visible, input:focus-visible, [role="button"]:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 2px;
@@ -126,7 +125,7 @@
   .hero { padding: 56px 0 8px; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); gap: 48px; align-items: start; }
   .hero-copy { padding-top: 6px; }
-  .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); margin-bottom: 14px; }
+  .h1-mark { color: var(--accent); }
   .hero h1 { font-size: clamp(32px, 3.8vw, 54px); line-height: 1.1; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 18px; }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .lede { color: var(--muted); font-size: 17px; max-width: 560px; margin-bottom: 14px; }
@@ -149,8 +148,7 @@
   .t-dot.r { background: #b3543f; } .t-dot.y { background: #b3943f; } .t-dot.g { background: #4f9d63; }
   .term-title { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-left: 8px; }
   .term-live { margin-left: auto; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); display: flex; align-items: center; gap: 6px; }
-  .term-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s ease-in-out infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .term-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
   .term-body {
     font-family: var(--mono);
     font-size: 13.5px;
@@ -176,6 +174,7 @@
     color: var(--text); font-family: var(--mono); font-size: 13.5px; caret-color: var(--accent);
   }
   #terminput::placeholder { color: var(--dim); }
+  #terminput:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
   .term-hint { font-family: var(--mono); font-size: 12px; color: var(--dim); margin-top: 10px; display: flex; align-items: center; gap: 8px; }
   .term-hint b { color: var(--accent); font-weight: 700; }
   .term-hint .harrow { color: var(--accent); }
@@ -192,7 +191,7 @@
   .sec-num { font-family: var(--mono); font-size: 12px; color: var(--accent); }
   .sec-head h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
   .sec-sub { color: var(--dim); font-size: 14.5px; margin-bottom: 20px; }
-  .sec-rule { height: 1px; background: linear-gradient(90deg, var(--line), transparent); margin-bottom: 22px; transform-origin: left; }
+  .sec-rule { height: 1px; background: var(--line); margin-bottom: 22px; transform-origin: left; }
 
   /* ---------- project rows (accordion) ---------- */
   .prow { border: 1px solid var(--line); border-radius: 8px; background: var(--card); margin-bottom: 8px; overflow: hidden; transition: border-color 0.2s, background 0.2s; }
@@ -229,9 +228,9 @@
   #projectlist { display: none; }
   .studio { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 20px; align-items: start; }
   .st-index { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--card); position: sticky; top: 74px; }
-  .st-item { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; border: 1px solid transparent; border-left: 2px solid transparent; border-radius: 6px; padding: 9px 10px; cursor: pointer; color: inherit; font: inherit; transition: background 0.15s ease, border-color 0.15s ease; }
+  .st-item { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; gap: 10px; align-items: center; width: 100%; text-align: left; background: none; border: 1px solid transparent; border-radius: 6px; padding: 9px 10px; cursor: pointer; color: inherit; font: inherit; transition: background 0.15s ease, border-color 0.15s ease; }
   .st-item:hover { background: #1a212c; }
-  .st-item.active { background: #1a212c; border-left-color: var(--accent); }
+  .st-item.active { background: #1d2531; border-color: rgba(224,156,58,0.55); }
   .st-item .prow-idx { font-size: 12px; }
   .st-item .prow-name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .st-item .prow-one { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 0; }
@@ -239,7 +238,7 @@
   .st-item .chip { font-size: 9.5px; padding: 2px 6px; white-space: nowrap; }
   .st-item.active .prow-idx { color: var(--accent); }
   .st-detail { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 22px 26px 26px; min-height: 540px; }
-  .st-dhead { display: flex; align-items: baseline; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+  .st-dhead { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
   .st-dn { font-family: var(--mono); font-size: 13px; color: var(--accent); }
   .st-dhead h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
   .st-dright { margin-left: auto; display: flex; align-items: center; gap: 10px; }
@@ -283,7 +282,7 @@
   .note-line b { color: var(--green); }
   .mailmock { font-family: var(--mono); font-size: 11.5px; color: var(--muted); background: #141a23; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; line-height: 1.7; overflow-wrap: break-word; }
   .mailmock .subj { color: var(--text); font-weight: 700; }
-  .ticket { font-family: var(--mono); font-size: 11.5px; color: var(--muted); background: #141a23; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; line-height: 1.7; overflow-wrap: break-word; }
+  .ticket { font-family: var(--mono); font-size: 11.5px; color: var(--muted); background: #141a23; border: 1px solid rgba(224,156,58,0.4); border-radius: 6px; padding: 10px 12px; line-height: 1.7; overflow-wrap: break-word; }
   .ticket b { color: var(--text); }
   .ticket .okmark { color: var(--green); }
   .brief-line { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding: 5px 0; border-bottom: 1px dashed #222b37; overflow-wrap: break-word; }
@@ -311,7 +310,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
     padding: 12px; text-align: center;
   }
-  .flip-front { background: linear-gradient(150deg, #1c2330, #12171f); border: 2px solid var(--accent); color: var(--accent); font-family: var(--mono); font-weight: 700; letter-spacing: 0.1em; font-size: 14px; }
+  .flip-front { background: #18202c; border: 2px solid var(--accent); color: var(--accent); font-family: var(--mono); font-weight: 700; letter-spacing: 0.1em; font-size: 14px; }
   .flip-front small { color: var(--dim); font-weight: 400; letter-spacing: 0.06em; font-size: 9.5px; line-height: 1.7; }
   .flip-back { background: #10161c; border: 1px solid var(--line); color: var(--muted); transform: rotateY(180deg); font-family: var(--mono); font-size: 10px; line-height: 1.8; }
   .flip-hint { font-family: var(--mono); font-size: 10.5px; color: var(--dim); text-align: center; margin-top: 8px; }
@@ -370,7 +369,7 @@
 
   /* ---------- contact ---------- */
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .contact-box { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+  .contact-box { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; align-items: start; }
   .contact-card { border: 1px solid var(--line); border-radius: 8px; padding: 20px; background: var(--card); }
   .contact-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.005em; }
   .contact-card .sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
@@ -381,7 +380,7 @@
   .clink-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
   .clink { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 13px; padding: 7px 0; }
   .clink-row .clink { font-size: 15px; }
-  .clink .ico { color: var(--accent); width: 22px; text-align: center; }
+  .clink .ico { color: var(--accent); flex: none; }
   .clink:hover { color: var(--accent); }
   .copybtn { font-family: var(--mono); font-size: 11px; color: var(--dim); background: none; border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; cursor: pointer; transition: color 0.2s, border-color 0.2s; }
   .copybtn:hover { color: var(--text); border-color: var(--dim); }
@@ -407,11 +406,11 @@
   }
   @media (max-width: 900px) {
     .pdemo-pad { grid-template-columns: 1fr; padding: 12px 16px 18px 16px; }
-    #work .reveal:not(.nowcard) { display: block; }
+    #work .workgrid { display: block; }
   }
   @media (min-width: 901px) {
-    #work .reveal:not(.nowcard) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
-    #work .reveal .wrow:last-of-type { border-bottom: 1px solid var(--line); }
+    #work .workgrid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+    #work .workgrid .wrow:last-of-type { border-bottom: 1px solid var(--line); }
   }
   @media (max-width: 1000px) {
     .nowgrid { grid-template-columns: 1fr 1fr; }
@@ -438,6 +437,8 @@
     .nav-links { gap: 14px; }
     .nav-links a { font-size: 13px; }
     .nav { padding: 0 20px; gap: 12px; }
+    .clink { padding: 10px 0; }
+    .copybtn { padding: 6px 10px; }
   }
   @media (max-width: 480px) {
     .prow-one { display: none; }
@@ -445,9 +446,9 @@
   @media (max-width: 1000px) {
     .studio { grid-template-columns: 1fr; }
     .st-index { position: static; flex-direction: row; overflow-x: auto; -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 56px), transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 56px), transparent 100%); }
-    .st-item { min-width: 190px; flex: 0 0 auto; grid-template-columns: 30px minmax(0,1fr) auto; }
+    .st-item { min-width: 232px; flex: 0 0 auto; grid-template-columns: 30px minmax(0,1fr) auto; }
     .st-item .prow-idx { display: block; font-size: 11px; }
-    .st-item .prow-one { display: none; }
+    .st-item .prow-one { display: block; white-space: normal; overflow: visible; }
     .st-detail { min-height: 0; }
     .st-dbody .pdemo-pad { grid-template-columns: 1fr; }
   }
@@ -455,7 +456,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal, .hero .fade { opacity: 1; transform: none; transition: none; animation: none; }
-    .term-live i, .caret { animation: none; }
+    .term-live i, .caret, .st-dbody.swap { animation: none; }
     .cube { animation: none; transform: rotateX(-18deg) rotateY(24deg); }
     .pdemo { transition: none; }
     .flip-inner { transition: none; }
@@ -463,8 +464,6 @@
 </style>
 </head>
 <body>
-
-<div class="grain" aria-hidden="true"></div>
 
 <a class="skip" href="#top">skip to content</a>
 <div class="progress" id="progress"></div>
@@ -487,11 +486,10 @@
   <div class="hero" id="hero">
     <div class="hero-grid">
       <div class="hero-copy">
-    <div class="kicker fade" style="--d:0.05s">portfolio · AI &amp; automation</div>
-    <h1 class="fade" style="--d:0.12s">Type in my terminal.<br>Then <em>explore</em> the projects.</h1>
-    <p class="lede fade" style="--d:0.2s">I'm <strong>Efrim Alan</strong>. By day I'm a system implementation manager at Plukon Food Group, where I make systems do the boring parts of business. In my own time I build local AI tools, automations and games, most of it running on my own hardware.</p>
-    <p class="meta-line fade" style="--d:0.26s">Deventer / Hengelo, NL · open to business and IT roles · happy to help with AI automation</p>
-    <p class="cta-row fade" style="--d:0.3s"><a href="#projects">see what I've built ↓</a><span class="cta-sep">·</span><a href="#contact">or get in touch</a></p>
+    <h1 class="fade" style="--d:0.05s">Efrim Alan<span class="h1-mark" aria-hidden="true">_</span></h1>
+    <p class="lede fade" style="--d:0.12s">By day I'm a system implementation manager at Plukon Food Group, where I make systems do the boring parts of business. In my own time I build local AI tools, automations and games, most of it running on my own hardware. The terminal on this page is real: type <b>help</b>.</p>
+    <p class="meta-line fade" style="--d:0.18s">Deventer / Hengelo, NL · open to business and IT roles · happy to help with AI automation</p>
+    <p class="cta-row fade" style="--d:0.24s"><a href="#projects">see what I've built ↓</a><span class="cta-sep">·</span><a href="#contact">or get in touch</a></p>
       </div>
       <div class="hero-term">
     <div class="term fade" style="--d:0.34s" id="termbox" role="group" aria-label="Interactive terminal. A short line types out, then you can type your own commands. Try help.">
@@ -500,7 +498,7 @@
         <span class="term-title">efrim@alan: ~/automation</span>
         <span class="term-live" aria-hidden="true"><i></i>live</span>
       </div>
-      <div class="term-body" id="termbody" aria-hidden="true"></div>
+      <div class="term-body" id="termbody" role="log" aria-live="polite"></div>
       <div class="prompt-row">
         <span class="p-prompt" aria-hidden="true">$</span>
         <input id="terminput" type="text" placeholder='try: help · this is a real terminal' aria-label="terminal command input" autocomplete="off" spellcheck="false" maxlength="40">
@@ -522,12 +520,12 @@
   <section id="projects">
     <div class="sec-head reveal"><span class="sec-num">01</span><h2>Things I've built</h2></div>
     <div class="sec-rule reveal"></div>
-    <p class="sec-sub reveal">Pick one from the left. The right side shows it working. Two of them you can play right on this page.</p>
+    <p class="sec-sub reveal">Pick one from the index. The detail panel shows it working. Two of them you can play right on this page.</p>
 
     <div class="studio reveal">
       <nav class="st-index" aria-label="Project index"></nav>
       <div class="st-detail" id="st-detail">
-        <div class="st-dhead"><span class="st-dn" id="st-dn">/01</span><h3 id="st-dt">Vendor Relationship Analyzer</h3><span class="st-dright"><span class="st-dpos" id="st-dpos">01 / 11</span><span class="st-dnav"><button class="st-navbtn" id="st-prev" type="button" aria-label="Previous project">←</button><button class="st-navbtn" id="st-next" type="button" aria-label="Next project">→</button></span></span></div>
+        <div class="st-dhead"><span class="st-dn" id="st-dn">/01</span><h3 id="st-dt">Vendor Relationship Analyzer</h3><span id="st-dchip"></span><span class="st-dright"><span class="st-dpos" id="st-dpos">01 / 11</span><span class="st-dnav"><button class="st-navbtn" id="st-prev" type="button" aria-label="Previous project">←</button><button class="st-navbtn" id="st-next" type="button" aria-label="Next project">→</button></span></span></div>
         <div class="st-dbody" id="st-dbody"></div>
       </div>
     </div>
@@ -825,29 +823,29 @@
     <div class="sec-head reveal"><span class="sec-num">02</span><h2>Where I've worked</h2></div>
     <div class="sec-rule reveal"></div>
     <p class="sec-sub reveal">Every automation above came from a real job. This is what those days look like.</p>
-    <div class="reveal">
-      <div class="wrow">
+    <div class="workgrid">
+      <div class="wrow reveal">
         <span class="wrow-dates">2025 – now</span>
         <div>
           <div class="wrow-role">System Implementation Manager <span>· Plukon Food Group</span></div>
           <p class="wrow-desc">End-to-end system implementations across finance, procurement, logistics and operations, for a major agricultural company. Microsoft 365 champion: adoption, process fixes, training and SOPs. The Jira and Confluence flows above run in this role. All of it alongside a full-time master's program.</p>
         </div>
       </div>
-      <div class="wrow">
+      <div class="wrow reveal">
         <span class="wrow-dates">2025</span>
         <div>
           <div class="wrow-role">ICT Inventory &amp; Analyst <span>· Caregroup Sint Maarten</span></div>
           <p class="wrow-desc">ICT hardware and software inventory across healthcare locations. Built an automated spend-analysis script with a local LLM and web search to spot cost patterns.</p>
         </div>
       </div>
-      <div class="wrow">
+      <div class="wrow reveal">
         <span class="wrow-dates">2024</span>
         <div>
           <div class="wrow-role">Administrative Assistant, Customer Migration <span>· Licent Group Assurances</span></div>
           <p class="wrow-desc">Migrated the full customer base into a new system with Excel and financial applications. Accuracy was the whole job.</p>
         </div>
       </div>
-      <div class="wrow">
+      <div class="wrow reveal">
         <span class="wrow-dates">2021 – 2024</span>
         <div>
           <div class="wrow-role">URL, Ad Quality &amp; AI Voice Quality Evaluator <span>· WeLocalize</span></div>
@@ -981,13 +979,13 @@
           </div>
         </div>
         <div class="clink-row">
-          <a class="clink" href="mailto:efrim02@hotmail.com"><span class="ico">@</span> efrim02@hotmail.com</a>
+          <a class="clink" href="mailto:efrim02@hotmail.com"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> efrim02@hotmail.com</a>
           <button class="copybtn" type="button" data-copy="efrim02@hotmail.com" title="copy email address" aria-live="polite">⧉ copy</button>
         </div>
-        <a class="clink" href="mailto:e.alan@plukon.nl"><span class="ico">@</span> e.alan@plukon.nl (work)</a>
-        <a class="clink" href="tel:+31640587499"><span class="ico">#</span> +31 6 40 58 74 99</a>
-        <a class="clink" href="https://linkedin.com/in/e-alan" target="_blank" rel="me noopener"><span class="ico">in</span> linkedin.com/in/e-alan</a>
-        <a class="clink" href="https://github.com/EA-pro" target="_blank" rel="me noopener"><span class="ico">&gt;_</span> github.com/EA-pro</a>
+        <a class="clink" href="mailto:e.alan@plukon.nl"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> e.alan@plukon.nl (work)</a>
+        <a class="clink" href="tel:+31640587499"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +31 6 40 58 74 99</a>
+        <a class="clink" href="https://linkedin.com/in/e-alan" target="_blank" rel="me noopener"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V9h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> linkedin.com/in/e-alan</a>
+        <a class="clink" href="https://github.com/EA-pro" target="_blank" rel="me noopener"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> github.com/EA-pro</a>
       </div>
       <div class="contact-card avail reveal">
         <b>Open to</b><br><br>
@@ -1225,16 +1223,20 @@
         current.row.querySelector('.pdemo-inner').appendChild(current.pad);
         current.btn.classList.remove('active');
         current.btn.removeAttribute('aria-current');
+        current.btn.setAttribute('aria-expanded', 'false');
       }
       current = item;
       dn.textContent = item.btn.querySelector('.prow-idx').textContent;
       dt.textContent = item.btn.querySelector('.prow-name').textContent;
+      const dc = item.btn.querySelector('.chip');
+      document.getElementById('st-dchip').innerHTML = dc ? dc.outerHTML : '';
       document.getElementById('st-dpos').textContent = item.btn.querySelector('.prow-idx').textContent.slice(1) + ' / ' + items.length;
       dbody.appendChild(item.pad);
       const f2 = item.pad.querySelector('iframe[data-src]');
       if (f2) f2.src = f2.dataset.src;
       item.btn.classList.add('active');
       item.btn.setAttribute('aria-current', 'true');
+      item.btn.setAttribute('aria-expanded', 'true');
       dbody.classList.remove('swap');
       void dbody.offsetWidth;
       dbody.classList.add('swap');
