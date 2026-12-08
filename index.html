@@ -318,16 +318,17 @@
   .deck-names span { font-family: var(--mono); font-size: 9.5px; color: var(--dim); border: 1px solid #232b37; border-radius: 4px; padding: 2px 6px; }
 
   /* cube (Frutiger) */
-  .scene { display: grid; place-items: center; padding: 18px 0 6px; }
-  .cube { width: 74px; height: 74px; position: relative; transform-style: preserve-3d; animation: spin 16s linear infinite; }
+  .scene { position: relative; display: grid; place-items: center; min-height: 280px; padding: 0;
+    background: radial-gradient(ellipse 200px 70px at 50% 84%, rgba(224,156,58,0.09), transparent 72%); }
+  .cube { width: 120px; height: 120px; position: relative; transform-style: preserve-3d; animation: spin 22s linear infinite; }
   @keyframes spin { from { transform: rotateX(-18deg) rotateY(0); } to { transform: rotateX(-18deg) rotateY(360deg); } }
-  .face { position: absolute; inset: 0; border: 1px solid var(--line); background: rgba(23,29,38,0.92); display: grid; place-items: center; font-family: var(--mono); font-size: 11px; color: var(--dim); }
-  .face.f1 { transform: translateZ(37px); color: var(--accent); }
-  .face.f2 { transform: rotateY(180deg) translateZ(37px); }
-  .face.f3 { transform: rotateY(90deg) translateZ(37px); }
-  .face.f4 { transform: rotateY(-90deg) translateZ(37px); }
-  .face.f5 { transform: rotateX(90deg) translateZ(37px); }
-  .face.f6 { transform: rotateX(-90deg) translateZ(37px); }
+  .face { position: absolute; inset: 0; border: 1px solid var(--line); background: rgba(23,29,38,0.92); display: grid; place-items: center; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .face.f1 { transform: translateZ(60px); color: var(--accent); }
+  .face.f2 { transform: rotateY(180deg) translateZ(60px); }
+  .face.f3 { transform: rotateY(90deg) translateZ(60px); }
+  .face.f4 { transform: rotateY(-90deg) translateZ(60px); }
+  .face.f5 { transform: rotateX(90deg) translateZ(60px); }
+  .face.f6 { transform: rotateX(-90deg) translateZ(60px); }
 
   /* ---------- work ---------- */
   .wrow { display: grid; grid-template-columns: 130px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
