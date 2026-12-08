@@ -235,6 +235,9 @@
   .st-dhead { display: flex; align-items: baseline; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
   .st-dn { font-family: var(--mono); font-size: 13px; color: var(--accent); }
   .st-dhead h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .st-dnav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .st-navbtn { font-family: var(--mono); font-size: 13px; line-height: 1; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 6px; width: 30px; height: 28px; cursor: pointer; padding: 0; }
+  .st-navbtn:hover { color: var(--text); border-color: var(--accent); }
   .st-dbody { padding-top: 16px; }
   .st-dbody .pdemo-pad { padding: 0; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 36px; }
   .st-dbody.swap { animation: dswap 0.25s ease; }
@@ -326,6 +329,17 @@
   .wrow-role { font-weight: 700; font-size: 16px; }
   .wrow-role span { color: var(--muted); font-weight: 400; }
   .wrow-desc { color: var(--muted); font-size: 13.5px; margin-top: 4px; max-width: 640px; }
+  .nowcard { margin-top: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 22px 24px; }
+  .nowcard-k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .nowgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  .nowtile { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .nowtile b { display: block; font-size: 14px; margin-bottom: 6px; }
+  .nowtile p { color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+  .lifecycle { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .lc-k { font-family: var(--mono); font-size: 11px; color: var(--dim); white-space: nowrap; }
+  .lc-steps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .lc-steps span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; }
+  .lc-steps span + span::before { content: '→'; margin-right: 8px; color: var(--dim); }
 
   /* ---------- education ---------- */
   .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -339,10 +353,15 @@
   .chip-lang { font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; }
 
   /* ---------- contact ---------- */
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .contact-box { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
   .contact-card { border: 1px solid var(--line); border-radius: 8px; padding: 20px; background: var(--card); }
   .contact-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.005em; }
   .contact-card .sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  .help-list { border-top: 1px solid var(--line); margin-bottom: 16px; }
+  .help-item { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .help-item b { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; color: var(--text); margin-bottom: 3px; }
+  .help-item span { color: var(--muted); font-size: 12.5px; line-height: 1.55; }
   .clink-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
   .clink { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--mono); font-size: 13px; padding: 7px 0; }
   .clink-row .clink { font-size: 15px; }
@@ -372,12 +391,13 @@
   }
   @media (max-width: 900px) {
     .pdemo-pad { grid-template-columns: 1fr; padding: 12px 16px 18px 16px; }
-    #work .reveal { display: block; }
+    #work .reveal:not(.nowcard) { display: block; }
   }
   @media (min-width: 901px) {
-    #work .reveal { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+    #work .reveal:not(.nowcard) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
   }
   @media (max-width: 760px) {
+    .nowgrid { grid-template-columns: 1fr 1fr; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .io { grid-template-columns: 1fr; }
     .io-arrow { padding: 4px 0; }
@@ -400,7 +420,7 @@
   }
   @media (max-width: 1000px) {
     .studio { grid-template-columns: 1fr; }
-    .st-index { position: static; flex-direction: row; overflow-x: auto; }
+    .st-index { position: static; flex-direction: row; overflow-x: auto; -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 56px), transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 56px), transparent 100%); }
     .st-item { min-width: 190px; flex: 0 0 auto; grid-template-columns: 30px minmax(0,1fr) auto; }
     .st-item .prow-idx { display: block; font-size: 11px; }
     .st-item .prow-one { display: none; }
@@ -444,7 +464,7 @@
     <div class="hero-grid">
       <div class="hero-copy">
     <div class="kicker fade" style="--d:0.05s">portfolio · AI &amp; automation</div>
-    <h1 class="fade" style="--d:0.12s">Type in my terminal.<br>Then <em>play</em> the projects.</h1>
+    <h1 class="fade" style="--d:0.12s">Type in my terminal.<br>Then <em>explore</em> the projects.</h1>
     <p class="lede fade" style="--d:0.2s">I'm <strong>Efrim Alan</strong>, a business &amp; IT implementation specialist from the Netherlands. My job is making systems do the boring parts of business. This site shows what I build in my own time: local AI tools, automations and games, most of it running on my own hardware.</p>
     <p class="meta-line fade" style="--d:0.26s">Deventer / Hengelo, NL · open to work &amp; local-AI projects</p>
       </div>
@@ -458,7 +478,7 @@
       <div class="term-body" id="termbody" aria-hidden="true"></div>
       <div class="prompt-row">
         <span class="p-prompt" aria-hidden="true">$</span>
-        <input id="terminput" type="text" placeholder='type "help" — this is a real terminal' aria-label="terminal command input" autocomplete="off" spellcheck="false" maxlength="40">
+        <input id="terminput" type="text" placeholder='try: help · this is a real terminal' aria-label="terminal command input" autocomplete="off" spellcheck="false" maxlength="40">
       </div>
     </div>
     <div class="term-hint fade" style="--d:0.44s"><span class="harrow">↑</span> click the terminal and type: <b>help</b> · <b>games</b> · <b>contact</b></div>
@@ -468,7 +488,7 @@
     <div class="stats fade" style="--d:0.52s">
       <div class="stat"><b class="count" data-target="11">11</b><span>systems shipped</span></div>
       <div class="stat"><b class="count" data-target="4">4</b><span>games built</span></div>
-      <div class="stat"><b class="count" data-target="3">3</b><span>languages, fluent</span></div>
+      <div class="stat"><b class="count" data-target="4">4</b><span>languages, fluent</span></div>
       <div class="stat"><b class="count" data-target="100" data-suffix="%">100%</b><span>local-first AI</span></div>
     </div>
   </div>
@@ -482,7 +502,7 @@
     <div class="studio reveal">
       <nav class="st-index" aria-label="Project index"></nav>
       <div class="st-detail" id="st-detail">
-        <div class="st-dhead"><span class="st-dn" id="st-dn">/01</span><h3 id="st-dt">Vendor Relationship Analyzer</h3></div>
+        <div class="st-dhead"><span class="st-dn" id="st-dn">/01</span><h3 id="st-dt">Vendor Relationship Analyzer</h3><span class="st-dnav"><button class="st-navbtn" id="st-prev" type="button" aria-label="Previous project">←</button><button class="st-navbtn" id="st-next" type="button" aria-label="Next project">→</button></span></div>
         <div class="st-dbody" id="st-dbody"></div>
       </div>
     </div>
@@ -726,7 +746,7 @@
           <span class="prow-meta"><span class="chip chip-ai">AI · business</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
-          <p class="pnote">Local-first AI is what I sell to clients: models I run myself, on my own hardware. Invoices, orders and contracts get extracted into clean data, the repeated steps run on their own, and a document assistant answers questions from your own files with the source attached to every answer. An answer without a source is just a guess. Working copies are deleted after handoff.</p>
+          <p class="pnote">Local-first AI is the pattern I work with every day: models I run myself, on my own hardware. Invoices, orders and contracts get extracted into clean data, the repeated steps run on their own, and a document assistant answers questions from the files you point it at, with the source attached to every answer. An answer without a source is just a guess. Working copies get deleted after the job is done.</p>
           <div class="io">
             <div class="io-in">
               <div class="io-label"><b>input</b><span>your documents</span></div>
@@ -768,7 +788,7 @@
             </div>
           </div>
           <div class="pdemo-tagrow"><span class="tag">Python</span><span class="tag">IBKR Flex API</span><span class="tag">local LLM</span><span class="tag">cron</span></div>
-          <span class="outcome">the same pattern I sell to clients, tested on my own money first</span>
+          <span class="outcome">the same local-first pattern I use at work, tested on my own money first</span>
         </div></div></div>
       </div>
 
@@ -779,7 +799,7 @@
   <section id="work">
     <div class="sec-head reveal"><span class="sec-num">02</span><h2>Where I've worked</h2></div>
     <div class="sec-rule reveal"></div>
-    <p class="sec-sub reveal">Every automation above came from a real job.</p>
+    <p class="sec-sub reveal">Every automation above came from a real job. This is what those days look like.</p>
     <div class="reveal">
       <div class="wrow">
         <span class="wrow-dates">2025 – now</span>
@@ -810,6 +830,37 @@
         </div>
       </div>
     </div>
+    <div class="nowcard reveal">
+      <span class="nowcard-k">day to day · Plukon Food Group</span>
+        <div class="nowgrid">
+          <div class="nowtile">
+            <b>Implementations</b>
+            <p>System rollouts across finance, procurement and logistics: scoping with the owners, building, testing, go-live.</p>
+          </div>
+          <div class="nowtile">
+            <b>Microsoft 365</b>
+            <p>Champion for the organization: adoption, workflow optimization, training, and SOPs people actually keep using.</p>
+          </div>
+          <div class="nowtile">
+            <b>Business to IT</b>
+            <p>Translating what the business needs into what the systems can do. Half the job is making both sides agree on it.</p>
+          </div>
+          <div class="nowtile">
+            <b>Automation</b>
+            <p>If a step runs twice by hand it gets a script. The Jira, Confluence and standup flows above came out of that rule.</p>
+          </div>
+        </div>
+        <div class="lifecycle">
+          <span class="lc-k">every implementation, same order</span>
+          <div class="lc-steps">
+            <span>1 · discover</span>
+            <span>2 · map the process</span>
+            <span>3 · build + test</span>
+            <span>4 · train the team</span>
+            <span>5 · hand over with SOPs</span>
+          </div>
+        </div>
+      </div>
   </section>
 
   <!-- EDUCATION -->
@@ -838,17 +889,32 @@
       <span class="chip-lang">English</span>
       <span class="chip-lang">Dutch</span>
       <span class="chip-lang">German</span>
+      <span class="chip-lang">Aramaic</span>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section id="contact">
-    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Let's build something</h2></div>
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Get in touch</h2></div>
     <div class="sec-rule reveal"></div>
     <div class="contact-box">
       <div class="contact-card reveal">
-        <h3>Have a process that hurts? Or a role that needs someone who ships?</h3>
-        <p class="sub">I'm looking for a business &amp; IT position (implementation, analysis, automation), and I take on local-AI projects for individuals and organizations.</p>
+        <h3>Stuck on a repetitive process? Or an inbox that thinks for itself?</h3>
+        <p class="sub">Most of my time goes to my day job making systems do the boring parts. But if you want a hand with AI automation, documents, workflows or a local model that stays on your hardware, I'm happy to help.</p>
+        <div class="help-list">
+          <div class="help-item">
+            <b>emails that file themselves</b>
+            <span>Work orders and requests in the inbox become tickets in the right tracker. No copy-paste, no "will send later".</span>
+          </div>
+          <div class="help-item">
+            <b>daily updates that write themselves</b>
+            <span>Ticket boards and progress become a short digest that lands in the team's channel by itself.</span>
+          </div>
+          <div class="help-item">
+            <b>documents your team can ask questions of</b>
+            <span>A local document assistant that answers from your own files. Nothing leaves your hardware.</span>
+          </div>
+        </div>
         <div class="clink-row">
           <a class="clink" href="mailto:efrim02@hotmail.com"><span class="ico">@</span> efrim02@hotmail.com</a>
           <button class="copybtn" type="button" data-copy="efrim02@hotmail.com" title="copy email address">⧉ copy</button>
@@ -860,7 +926,7 @@
       <div class="contact-card avail reveal">
         <b>Availability</b><br><br>
         Open to business &amp; IT roles in the Netherlands (Twente / Overijssel or remote).<br><br>
-        Also available for <b>local AI solutions</b>: document processing that stays on your hardware, workflows that run themselves, and a document assistant your team can ask questions of.
+        Happy to help with <b>local AI automation</b>: document processing that stays on your hardware, workflows that run themselves, and a document assistant your team can ask questions of.
       </div>
     </div>
 
@@ -1115,6 +1181,28 @@
         }
       });
     });
+    const navList = Array.from(index.querySelectorAll('.st-item'));
+    index.addEventListener('keydown', function (e) {
+      const i = navList.indexOf(document.activeElement);
+      let next = null;
+      if (e.key === 'ArrowDown') next = i < 0 ? 0 : Math.min(i + 1, navList.length - 1);
+      else if (e.key === 'ArrowUp') next = i < 0 ? 0 : Math.max(i - 1, 0);
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = navList.length - 1;
+      if (next !== null) { e.preventDefault(); navList[next].focus(); select(items[next]); }
+    });
+    const prevBtn = document.getElementById('st-prev');
+    const nextBtn = document.getElementById('st-next');
+    if (prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', function () {
+        const i = items.indexOf(current);
+        select(items[(i - 1 + items.length) % items.length]);
+      });
+      nextBtn.addEventListener('click', function () {
+        const i = items.indexOf(current);
+        select(items[(i + 1) % items.length]);
+      });
+    }
     select(items[0]);
   })();
 
