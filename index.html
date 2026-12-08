@@ -343,6 +343,16 @@
   .nowtile { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
   .nowtile b { display: block; font-size: 14px; margin-bottom: 6px; }
   .nowtile p { color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+  .ba { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .ba-k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); display: block; margin-bottom: 14px; }
+  .ba-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+  .ba-item { display: grid; gap: 6px; }
+  .ba-label { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .ba-flow { font-size: 13px; line-height: 1.5; }
+  .ba-before { color: var(--dim); }
+  .ba-arrow { color: var(--accent); margin: 0 8px; }
+  .ba-after { color: var(--text); }
+  @media (max-width: 760px) { .ba-list { grid-template-columns: 1fr; gap: 14px; } }
   .lifecycle { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); flex-wrap: wrap; }
   .lc-k { font-family: var(--mono); font-size: 11px; color: var(--dim); white-space: nowrap; }
   .lc-steps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -943,6 +953,15 @@
           <div class="nowtile">
             <b>Automation</b>
             <p>If a step runs twice by hand it gets a script. The Jira, Confluence and standup flows above came out of that rule.</p>
+          </div>
+        </div>
+        <div class="ba">
+          <span class="ba-k">the effect · before and after</span>
+          <div class="ba-list">
+            <div class="ba-item"><span class="ba-label">standup page</span><span class="ba-flow"><span class="ba-before">someone always makes the page</span><span class="ba-arrow" aria-hidden="true">→</span><span class="ba-after">it exists before the standup, zero admin</span></span></div>
+            <div class="ba-item"><span class="ba-label">email to jira</span><span class="ba-flow"><span class="ba-before">requests arrive as emails that get lost</span><span class="ba-arrow" aria-hidden="true">→</span><span class="ba-after">a ticket on the board in three seconds</span></span></div>
+            <div class="ba-item"><span class="ba-label">month end</span><span class="ba-flow"><span class="ba-before">end users chase for status</span><span class="ba-arrow" aria-hidden="true">→</span><span class="ba-after">each gets their own tickets, by email</span></span></div>
+            <div class="ba-item"><span class="ba-label">vendor file</span><span class="ba-flow"><span class="ba-before">a file nobody could act on</span><span class="ba-arrow" aria-hidden="true">→</span><span class="ba-after">one document the team sends as-is</span></span></div>
           </div>
         </div>
       </div>
