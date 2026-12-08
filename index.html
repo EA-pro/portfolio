@@ -113,6 +113,7 @@
   .logo span { color: var(--accent); }
   .nav-links { display: flex; gap: 22px; }
   .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .nav-links a.on { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
   .nav-links a:hover { color: var(--text); }
 
   /* ---------- hero ---------- */
@@ -880,7 +881,7 @@
       <div class="edu reveal">
         <div class="deg">MSc Information Sciences</div>
         <div class="school">Radboud University Nijmegen</div>
-        <div class="meta">2023 – 2025 · <span class="hl">cum laude</span><br>Aligning Business &amp; IT</div>
+        <div class="meta">2023 – 2025 · <span class="hl">cum laude</span><br>Aligning Business &amp; IT · thesis on how generative AI use relates to academic performance</div>
       </div>
       <div class="edu reveal">
         <div class="deg">BSc Artificial Intelligence</div>
@@ -909,6 +910,13 @@
       <span class="chip-lang">Confluence</span>
       <span class="chip-lang">Excel</span>
       <span class="chip-lang">GitHub</span>
+    </div>
+    <div class="langs reveal">
+      <span class="lbl">runs on</span>
+      <span class="chip-lang">my own GPU</span>
+      <span class="chip-lang">LM Studio</span>
+      <span class="chip-lang">Ollama</span>
+      <span class="chip-lang">local LLMs, no cloud</span>
     </div>
   </section>
 
@@ -951,7 +959,7 @@
 
     <footer>
       <span>© <span id="yr">2026</span> Efrim Alan · Deventer / Hengelo, NL</span>
-      <span>built with local LLMs + agentic coding · <a href="#top">back to top ↑</a></span>
+      <span>built with local LLMs + agentic coding · one HTML file, no frameworks, no tracking · <a href="#top">back to top ↑</a></span>
     </footer>
   </section>
 
@@ -1289,6 +1297,18 @@
   }
 
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // active section highlight in the nav
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+  function setActiveNav(id) { navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id)); }
+  if ('IntersectionObserver' in window) {
+    const navIO = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) setActiveNav(e.target.id); }); }, { rootMargin: '-30% 0px -60% 0px' });
+    ['projects', 'work', 'education', 'contact'].forEach(id => { const s = document.getElementById(id); if (s) navIO.observe(s); });
+    const heroEl = document.getElementById('hero');
+    if (heroEl) {
+      new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) setActiveNav(''); }); }, { rootMargin: '0px 0px -50% 0px' }).observe(heroEl);
+    }
+  }
   // v6: terminal-first, playable projects, half the scroll
 </script>
 </body>
