@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f1216">
 <title>Efrim Alan · AI &amp; Automation</title>
-<meta name="description" content="Efrim Alan is a business and IT implementation specialist from the Netherlands. His projects are local AI tools, automations and playable games, built on his own hardware. The terminal on this page is interactive.">
+<meta name="description" content="Efrim Alan is a system implementation manager at Plukon Food Group in the Netherlands. In his own time he builds local AI tools, automations and playable games on his own hardware. The terminal on this page is interactive.">
 <link rel="canonical" href="https://ea-pro.github.io/portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Efrim Alan">
@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Efrim Alan - AI tools and automations that do real work.">
+<meta property="og:image:alt" content="Efrim Alan - local AI tools, automations and games, built on his own hardware.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Efrim Alan · AI &amp; Automation">
@@ -235,7 +235,9 @@
   .st-dhead { display: flex; align-items: baseline; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
   .st-dn { font-family: var(--mono); font-size: 13px; color: var(--accent); }
   .st-dhead h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
-  .st-dnav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .st-dright { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .st-dpos { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .st-dnav { display: flex; gap: 6px; align-items: center; }
   .st-navbtn { font-family: var(--mono); font-size: 13px; line-height: 1; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 6px; width: 30px; height: 28px; cursor: pointer; padding: 0; }
   .st-navbtn:hover { color: var(--text); border-color: var(--accent); }
   .st-dbody { padding-top: 16px; }
@@ -328,7 +330,7 @@
   .wrow-dates { font-family: var(--mono); font-size: 11px; color: var(--dim); padding-top: 4px; white-space: nowrap; }
   .wrow-role { font-weight: 700; font-size: 16px; }
   .wrow-role span { color: var(--muted); font-weight: 400; }
-  .wrow-desc { color: var(--muted); font-size: 13.5px; margin-top: 4px; max-width: 640px; }
+  .wrow-desc { color: var(--muted); font-size: 13.5px; margin-top: 4px; max-width: 56ch; }
   .nowcard { margin-top: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 22px 24px; }
   .nowcard-k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
   .nowgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
@@ -395,9 +397,16 @@
   }
   @media (min-width: 901px) {
     #work .reveal:not(.nowcard) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+    #work .reveal .wrow:last-of-type { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 1000px) {
+    .nowgrid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .nowgrid { grid-template-columns: 1fr; }
+    .lifecycle { align-items: flex-start; flex-direction: column; }
   }
   @media (max-width: 760px) {
-    .nowgrid { grid-template-columns: 1fr 1fr; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .io { grid-template-columns: 1fr; }
     .io-arrow { padding: 4px 0; }
@@ -502,7 +511,7 @@
     <div class="studio reveal">
       <nav class="st-index" aria-label="Project index"></nav>
       <div class="st-detail" id="st-detail">
-        <div class="st-dhead"><span class="st-dn" id="st-dn">/01</span><h3 id="st-dt">Vendor Relationship Analyzer</h3><span class="st-dnav"><button class="st-navbtn" id="st-prev" type="button" aria-label="Previous project">←</button><button class="st-navbtn" id="st-next" type="button" aria-label="Next project">→</button></span></div>
+        <div class="st-dhead"><span class="st-dn" id="st-dn">/01</span><h3 id="st-dt">Vendor Relationship Analyzer</h3><span class="st-dright"><span class="st-dpos" id="st-dpos">01 / 11</span><span class="st-dnav"><button class="st-navbtn" id="st-prev" type="button" aria-label="Previous project">←</button><button class="st-navbtn" id="st-next" type="button" aria-label="Next project">→</button></span></span></div>
         <div class="st-dbody" id="st-dbody"></div>
       </div>
     </div>
@@ -546,7 +555,7 @@
           <span class="prow-meta"><span class="chip chip-ai">AI agent · local</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
-          <p class="pnote">Every morning I was re-reading dead listings. So I built an agent to do it for me. It scans Dutch job boards, filters out the dead mirrors (boards show plenty of listings that no longer exist) and checks each remaining posting is still live. A local LLM scores every candidate against my profile and my commute. The top ten land in Discord with links and salary notes. My profile and my scores never leave the machine.</p>
+          <p class="pnote">Every morning I was re-reading listings that no longer existed. So I built an agent to do it for me. It scans Dutch job boards for AI and automation roles, drops the ones that have gone dead and checks each remaining posting is still live. A local LLM scores every candidate against my profile and my commute. The top ten land in Discord with links and salary notes. My profile and my scores never leave my own hardware.</p>
           <div class="io">
             <div class="io-in">
               <div class="io-label"><b>input</b><span>daily scan</span></div>
@@ -643,7 +652,7 @@
           <span class="prow-meta"><span class="chip chip-auto">automation</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
-          <p class="pnote">Requests at work come in as emails, and emails get lost. This flow watches the shared inbox, works out who is asking for what, and files a Jira ticket with the right fields filled: type, status, reporter, due date. Three seconds later it is on the board where the team actually works. Nobody types anything, nobody chases anyone.</p>
+          <p class="pnote">Requests at work come in as emails, and emails get lost. This flow watches the shared inbox, works out who is asking for what and files a Jira ticket with the right fields filled: type, status, reporter, due date. Three seconds later it is on the board where the team actually works. Nobody types anything, nobody chases anyone.</p>
           <div class="io">
             <div class="io-in">
               <div class="io-label"><b>input</b><span>an incoming email</span></div>
@@ -700,7 +709,7 @@
           <span class="prow-meta"><span class="chip chip-auto">automation</span><span class="prow-caret">▸</span></span>
         </button>
         <div class="pdemo"><div class="pdemo-inner"><div class="pdemo-pad">
-          <p class="pnote">Most tickets on our board were sent in by end users, so at month's end a Jira automation emails each of them: what we solved, what is still in progress, and the status of their specific tickets. Nobody sees the whole board, nobody chases, and it doubles as a structured feedback loop for the team. Silence kills trust; this ends the silence.</p>
+          <p class="pnote">Most tickets on our board were sent in by end users, so at month's end a Jira automation emails each of them: what we solved, what is still in progress and the status of their specific tickets. Nobody sees the whole board, nobody chases, and it doubles as a structured feedback loop for the team. Silence kills trust; this ends the silence.</p>
           <div class="io">
             <div class="io-in">
               <div class="io-label"><b>input</b><span>the Jira board, month end</span></div>
@@ -805,7 +814,7 @@
         <span class="wrow-dates">2025 – now</span>
         <div>
           <div class="wrow-role">System Implementation Manager <span>· Plukon Food Group</span></div>
-          <p class="wrow-desc">End-to-end system implementations across finance, procurement, logistics and operations. Microsoft 365 champion: adoption, workflow optimization, training, SOPs. The Jira and Confluence flows above run in this role.</p>
+          <p class="wrow-desc">End-to-end system implementations across finance, procurement, logistics and operations. Microsoft 365 champion: adoption, process fixes, training and SOPs. The Jira and Confluence flows above run in this role.</p>
         </div>
       </div>
       <div class="wrow">
@@ -819,14 +828,14 @@
         <span class="wrow-dates">2024</span>
         <div>
           <div class="wrow-role">Administrative Assistant, Customer Migration <span>· Licent Group Assurances</span></div>
-          <p class="wrow-desc">Migrated the full customer base into a new system with Excel and financial applications, focused on accuracy.</p>
+          <p class="wrow-desc">Migrated the full customer base into a new system with Excel and financial applications. Accuracy was the whole job.</p>
         </div>
       </div>
       <div class="wrow">
         <span class="wrow-dates">2021 – 2024</span>
         <div>
           <div class="wrow-role">URL, Ad Quality &amp; AI Voice Quality Evaluator <span>· WeLocalize</span></div>
-          <p class="wrow-desc">Evaluated search results and AI-generated voices at scale; contributed to training and improving AI systems under strict quality guidelines.</p>
+          <p class="wrow-desc">Rated search results and AI-generated voices for quality at scale, under strict guidelines. The ratings fed straight back into the models being improved.</p>
         </div>
       </div>
     </div>
@@ -891,6 +900,16 @@
       <span class="chip-lang">German</span>
       <span class="chip-lang">Aramaic</span>
     </div>
+    <div class="langs reveal">
+      <span class="lbl">what I use daily</span>
+      <span class="chip-lang">Python</span>
+      <span class="chip-lang">local LLMs</span>
+      <span class="chip-lang">Microsoft 365</span>
+      <span class="chip-lang">Jira</span>
+      <span class="chip-lang">Confluence</span>
+      <span class="chip-lang">Excel</span>
+      <span class="chip-lang">GitHub</span>
+    </div>
   </section>
 
   <!-- CONTACT -->
@@ -917,7 +936,7 @@
         </div>
         <div class="clink-row">
           <a class="clink" href="mailto:efrim02@hotmail.com"><span class="ico">@</span> efrim02@hotmail.com</a>
-          <button class="copybtn" type="button" data-copy="efrim02@hotmail.com" title="copy email address">⧉ copy</button>
+          <button class="copybtn" type="button" data-copy="efrim02@hotmail.com" title="copy email address" aria-live="polite">⧉ copy</button>
         </div>
         <a class="clink" href="tel:+31640587499"><span class="ico">#</span> +31 6 40 58 74 99</a>
         <a class="clink" href="https://linkedin.com/in/e-alan" target="_blank" rel="me noopener"><span class="ico">in</span> linkedin.com/in/e-alan</a>
@@ -980,7 +999,7 @@
     ['02', 'job radar', 'hunts, verifies and ranks jobs every morning'],
     ['03', 'bluff it', 'party bluffing game · playable on this page'],
     ['04', 'frutiger rider', '3D portrait game, PWA'],
-    ['05', 'rundenzauber', 'Wizard card deck, 30 cards, print-ready'],
+    ['05', 'rundenzauber', '30 drinking-game cards for Wizard, plus a web game'],
     ['06', 'email → jira', 'inbox requests become tickets, automatically'],
     ['07', 'standup pages', 'exists before anyone needs it, every friday'],
     ['08', 'progress digest', 'end users hear back monthly'],
@@ -1008,10 +1027,10 @@
       return lines;
     },
     games: () => [
-      ['out', '  bluff-it       party bluffing game with a Mole hunt (live, playable below)'],
+      ['out', '  bluff-it       party bluffing game with a Mole hunt (playable in this page)'],
       ['out', '  flipper        plinko pinball defense (playable below)'],
       ['out', '  frutiger       a 3D portrait game (PWA)'],
-      ['out', '  rundenzauber   a Wizard card deck, 30 cards, German'],
+      ['out', '  rundenzauber   30 drinking-game cards for Wizard, plus a web game (German)'],
     ],
     about: () => [
       ['out', 'efrim alan · business & IT implementation specialist'],
@@ -1162,6 +1181,7 @@
       current = item;
       dn.textContent = item.btn.querySelector('.prow-idx').textContent;
       dt.textContent = item.btn.querySelector('.prow-name').textContent;
+      document.getElementById('st-dpos').textContent = item.btn.querySelector('.prow-idx').textContent.slice(1) + ' / ' + items.length;
       dbody.appendChild(item.pad);
       const f2 = item.pad.querySelector('iframe[data-src]');
       if (f2) f2.src = f2.dataset.src;
