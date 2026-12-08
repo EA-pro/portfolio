@@ -114,6 +114,12 @@
   .nav-links { display: flex; gap: 22px; }
   .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
   .nav-links a.on { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+  .cta-row { margin-top: 16px; font-size: 14.5px; }
+  .cta-row a { color: var(--accent); text-decoration: none; }
+  .cta-row a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .cta-sep { color: var(--dim); margin: 0 10px; }
+  .skip { position: absolute; left: -9999px; top: 10px; z-index: 100; background: var(--accent); color: #10131a; padding: 8px 14px; font-size: 13px; text-decoration: none; border-radius: 4px; }
+  .skip:focus { left: 12px; }
   .nav-links a:hover { color: var(--text); }
 
   /* ---------- hero ---------- */
@@ -452,7 +458,7 @@
 
 <div class="grain" aria-hidden="true"></div>
 
-<a class="sr-only" href="#top">Skip to content</a>
+<a class="skip" href="#top">skip to content</a>
 <div class="progress" id="progress"></div>
 
 <header>
@@ -477,6 +483,7 @@
     <h1 class="fade" style="--d:0.12s">Type in my terminal.<br>Then <em>explore</em> the projects.</h1>
     <p class="lede fade" style="--d:0.2s">I'm <strong>Efrim Alan</strong>, a business &amp; IT implementation specialist from the Netherlands. My job is making systems do the boring parts of business. This site shows what I build in my own time: local AI tools, automations and games, most of it running on my own hardware.</p>
     <p class="meta-line fade" style="--d:0.26s">Deventer / Hengelo, NL · open to work &amp; local-AI projects</p>
+    <p class="cta-row fade" style="--d:0.3s"><a href="#projects">see what I've built ↓</a><span class="cta-sep">·</span><a href="#contact">or get in touch</a></p>
       </div>
       <div class="hero-term">
     <div class="term fade" style="--d:0.34s" id="termbox" role="group" aria-label="Interactive terminal. A short line types out, then you can type your own commands. Try help.">
@@ -590,7 +597,7 @@
             <iframe data-src="https://ea-pro.github.io/bluff-it/" title="Bluff It, a playable bluffing card game" loading="lazy" allow="fullscreen"></iframe>
           </div>
           <div class="game-cap">
-            <span>code: <b style="color:var(--accent)">efrim</b> · Expo / React Native · TypeScript</span>
+            <span>first open takes a moment · code: <b style="color:var(--accent)">efrim</b> · Expo / React Native · TypeScript</span>
             <a href="https://ea-pro.github.io/bluff-it/" target="_blank" rel="noopener">open full screen ↗</a>
           </div>
           <div class="pdemo-tagrow"><span class="tag">Expo</span><span class="tag">React Native</span><span class="tag">TypeScript</span><span class="tag">face-api.js</span></div>
@@ -742,7 +749,7 @@
             <iframe data-src="flipper/" title="Flipper, a playable plinko pinball defense game (Godot web build)" loading="lazy"></iframe>
           </div>
           <div class="game-cap">
-            <span>Godot 4 · GDScript · web export (wasm)</span>
+            <span>first open takes a few seconds · Godot 4 · GDScript · web export (wasm)</span>
             <a href="flipper/" target="_blank" rel="noopener">open full screen ↗</a>
           </div>
         </div></div></div>
@@ -815,7 +822,7 @@
         <span class="wrow-dates">2025 – now</span>
         <div>
           <div class="wrow-role">System Implementation Manager <span>· Plukon Food Group</span></div>
-          <p class="wrow-desc">End-to-end system implementations across finance, procurement, logistics and operations. Microsoft 365 champion: adoption, process fixes, training and SOPs. The Jira and Confluence flows above run in this role.</p>
+          <p class="wrow-desc">End-to-end system implementations across finance, procurement, logistics and operations, for a major agricultural company. Microsoft 365 champion: adoption, process fixes, training and SOPs. The Jira and Confluence flows above run in this role. All of it alongside a full-time master's program.</p>
         </div>
       </div>
       <div class="wrow">
@@ -881,7 +888,7 @@
       <div class="edu reveal">
         <div class="deg">MSc Information Sciences</div>
         <div class="school">Radboud University Nijmegen</div>
-        <div class="meta">2023 – 2025 · <span class="hl">cum laude</span><br>Aligning Business &amp; IT · thesis on how generative AI use relates to academic performance</div>
+        <div class="meta">2023 – 2025 · <span class="hl">cum laude</span><br>Aligning Business &amp; IT · thesis "Subscription Divide": a 12-person experiment on GenAI use and academic performance, with statistical tests and Python text analysis</div>
       </div>
       <div class="edu reveal">
         <div class="deg">BSc Artificial Intelligence</div>
@@ -1119,7 +1126,7 @@
     const lines = [
       ['p', '$ whoami'],
       ['out', 'efrim alan · I make software do the work I am tired of doing'],
-      ['mut', '→ scroll down and play with the stuff, or type "help" here'],
+      ['mut', '→ scroll down and try the stuff, or type "help" here'],
     ];
     let li = 0;
     function nextLine() {
