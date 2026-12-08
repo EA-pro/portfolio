@@ -380,7 +380,7 @@
   .cap li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; background: var(--accent); opacity: 0.6; }
 
   /* ---------- outcome line (result first) ---------- */
-.poutcome { display: flex; gap: 10px; align-items: baseline; margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--green); border-radius: 8px; background: var(--card); font-size: 14px; line-height: 1.5; color: var(--text); }
+.poutcome { display: flex; gap: 10px; align-items: baseline; margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: rgba(85, 184, 120, 0.07); font-size: 14px; line-height: 1.5; color: var(--text); }
 .poutcome-k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); flex: none; }
 .ptrade { display: flex; gap: 10px; align-items: baseline; margin: 6px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); font-size: 13px; line-height: 1.55; color: var(--muted); }
 .ptrade-k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); flex: none; }
@@ -1073,7 +1073,7 @@
   <section id="notes">
     <div class="sec-head reveal"><span class="sec-num">05</span><h2>Notes</h2></div>
     <div class="sec-rule reveal"></div>
-    <p class="sec-sub reveal">Three positions I hold, written out. Open one, read it, disagree if you like.</p>
+    <p class="sec-sub reveal">Four positions I hold, written out. Open one, read it, disagree if you like.</p>
     <div class="notes">
       <details class="note reveal">
         <summary>
@@ -1109,6 +1109,18 @@
           <p>I wrote the rules, decided the architecture, set the acceptance criteria and tested every build. The model wrote the code faster than I ever will. That division of labor is how Bluff It and Frutiger Rider got made.</p>
           <p>Flipper added the part that matters: an automated harness that plays the game itself. It autoplays full runs and checks the victory, the kill count and the save file before a change ships. The game is the test suite.</p>
           <p>"Is this fun" and "what does a wave mean" are my calls. "Make the third wall bounce left" is the model's. When a bug ships it is my bug, because I signed off the test.</p>
+        </div>
+      </details>
+      <details class="note reveal">
+        <summary>
+          <span class="note-k">the day job · system implementation · 3 min</span>
+          <b>The boring parts are the job</b>
+          <span class="note-teaser">The busywork in a business is where the cost and the errors hide. That is the part worth building a system for.</span>
+        </summary>
+        <div class="note-body">
+          <p>By day I'm a system implementation manager at Plukon Food Group. The interesting part is not the tool, it's the process underneath it: the invoices, the handoffs, the step nobody has written down. Those are where the money leaks and the mistakes happen, so that is where I start.</p>
+          <p>A good implementation does not replace the person. It moves the repetitive part to a system and keeps the judgment with the person: the machine does the boring part a thousand times the same way, and a human handles the exception and the call. The SOPs and process maps are not bureaucracy, they are the spec the system gets built from.</p>
+          <p>It is also why the builds on this page look the way they do. Each one started as a boring, repeated task and ended as something that runs itself and hands back a result a person can trust. Boring is the work, and it is where the value is.</p>
         </div>
       </details>
     </div>
