@@ -360,6 +360,13 @@
   .langs { display: flex; align-items: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
   .langs .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-right: 4px; }
   .chip-lang { font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; }
+  .caps-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-top: 24px; }
+  .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .cap { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--card); }
+  .cap-k { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .cap ul { margin: 0; padding: 0; }
+  .cap li { list-style: none; font-size: 13px; color: var(--muted); padding: 3px 0 3px 14px; position: relative; }
+  .cap li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; background: var(--accent); opacity: 0.6; }
 
   /* ---------- contact ---------- */
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -422,6 +429,7 @@
     .prow-idx { display: none; }
     .pdemo-pad { padding-left: 16px; }
     .edu-grid { grid-template-columns: 1fr; }
+    .caps { grid-template-columns: 1fr; }
     .contact-box { grid-template-columns: 1fr; }
     .wrow { grid-template-columns: 1fr; gap: 4px; }
     .wrow-dates { padding-top: 0; }
@@ -902,6 +910,39 @@
         <div class="meta">2020 – 2023 · business &amp; IT</div>
       </div>
     </div>
+    <div class="caps-label reveal">what I bring</div>
+    <div class="caps reveal">
+      <div class="cap">
+        <span class="cap-k">AI &amp; GenAI</span>
+        <ul>
+          <li>LLM evaluation</li>
+          <li>AI agents</li>
+          <li>prompt engineering</li>
+          <li>AI governance</li>
+          <li>experimental design</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <span class="cap-k">Systems &amp; Integration</span>
+        <ul>
+          <li>end-to-end implementation</li>
+          <li>process optimization</li>
+          <li>system integration</li>
+          <li>API &amp; workflow design</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <span class="cap-k">Data &amp; Engineering</span>
+        <ul>
+          <li>Python</li>
+          <li>SQL</li>
+          <li>data pipelines (ELT)</li>
+          <li>data quality</li>
+          <li>Ollama</li>
+          <li>CI/CD</li>
+        </ul>
+      </div>
+    </div>
     <div class="langs reveal">
       <span class="lbl">Languages</span>
       <span class="chip-lang">English</span>
@@ -910,20 +951,9 @@
       <span class="chip-lang">Aramaic</span>
     </div>
     <div class="langs reveal">
-      <span class="lbl">what I use daily</span>
-      <span class="chip-lang">Python</span>
-      <span class="chip-lang">local LLMs</span>
-      <span class="chip-lang">Microsoft 365</span>
-      <span class="chip-lang">Jira</span>
-      <span class="chip-lang">Confluence</span>
-      <span class="chip-lang">Excel</span>
-      <span class="chip-lang">GitHub</span>
-    </div>
-    <div class="langs reveal">
       <span class="lbl">runs on</span>
       <span class="chip-lang">my own GPU</span>
       <span class="chip-lang">LM Studio</span>
-      <span class="chip-lang">Ollama</span>
       <span class="chip-lang">local LLMs, no cloud</span>
     </div>
   </section>
